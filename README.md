@@ -45,9 +45,9 @@ El frontend se conecta con estos microservicios (deben estar levantados, ver el 
 
 | Variable | Valor local | Microservicio |
 | -------- | ----------- | ------------- |
-| `VITE_AUTH_API_URL` | `http://localhost:8090/api` | ms-usuarios (login y registro) |
-| `VITE_USUARIOS_API_URL` | `http://localhost:8090/api` | ms-usuarios (administración) |
-| `VITE_PEDIDOS_API_URL` | `http://localhost:8092/api` | ms-pedidos |
+| `VITE_AUTH_API_URL` | `http://localhost:8090/api/v1` | ms-usuarios (login y registro) |
+| `VITE_USUARIOS_API_URL` | `http://localhost:8090/api/v1` | ms-usuarios (administración) |
+| `VITE_PEDIDOS_API_URL` | `http://localhost:8092/api/v1` | ms-pedidos |
 
 Después de cambiar un `.env` hay que reiniciar `npm run dev`.
 
@@ -93,7 +93,7 @@ Como pide la Forma E, todas las pantallas exigen sesión, salvo `/login` y `/reg
 
 El inicio de sesión se hace contra `ms-usuarios`, que valida la contraseña (guardada con BCrypt) y entrega un JWT. React guarda el token y el usuario en `sessionStorage`: la sesión se mantiene al recargar y se borra al cerrar la pestaña o con "Cerrar sesión". Cada servicio envía el token en el encabezado `Authorization: Bearer`.
 
-La sesión vive en `AuthContext` (`src/context/AuthContext.jsx`), que expone `usuario`, `login` y `logout` y la restaura desde `sessionStorage` al recargar. El token dura 1 hora: cinco minutos antes de vencer, `AuthContext` llama a `POST /api/auth/renovar` y guarda el token nuevo. Si la renovación falla, si el token ya venció al recargar o si cualquier servicio responde 401, la sesión se cierra y `RutaProtegida` lleva al inicio de sesión.
+La sesión vive en `AuthContext` (`src/context/AuthContext.jsx`), que expone `usuario`, `login` y `logout` y la restaura desde `sessionStorage` al recargar. El token dura 1 hora: cinco minutos antes de vencer, `AuthContext` llama a `POST /api/v1/auth/renovar` y guarda el token nuevo. Si la renovación falla, si el token ya venció al recargar o si cualquier servicio responde 401, la sesión se cierra y `RutaProtegida` lleva al inicio de sesión.
 
 La cuenta de administrador inicial la crea `ms-usuarios` al arrancar con `ADMIN_CORREO` y `ADMIN_PASSWORD`. Las cuentas nuevas se crean en `/registro` (como Cliente) o desde la administración de usuarios.
 

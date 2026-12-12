@@ -32,6 +32,17 @@ function Nosotros() {
         </p>
       </section>
 
+      <section className="mb-4">
+        <h2>Cómo comprar en nuestra tienda online</h2>
+        <p>
+          Recorrido de una compra: elegir el producto, agregarlo al carrito,
+          completar los datos de entrega y revisar el pedido en Mis pedidos.
+        </p>
+        <video className="w-100 rounded" controls preload="metadata" src="/video/como-comprar.mp4">
+          Tu navegador no puede reproducir este video.
+        </video>
+      </section>
+
       <section>
         <h2>Nuestros valores</h2>
         <Row className="g-3">
