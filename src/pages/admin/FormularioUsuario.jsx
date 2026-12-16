@@ -53,6 +53,7 @@ function FormularioUsuario({
         <Form.Label>Nombre</Form.Label>
         <Form.Control
           name="nombre"
+          autoComplete="off"
           value={datos.nombre}
           onChange={cambiar}
           isInvalid={Boolean(errores.nombre)}
@@ -66,6 +67,7 @@ function FormularioUsuario({
         <Form.Control
           type="email"
           name="correo"
+          autoComplete="off"
           value={datos.correo}
           onChange={cambiar}
           isInvalid={Boolean(errores.correo)}

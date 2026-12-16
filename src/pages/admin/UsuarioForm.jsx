@@ -53,6 +53,7 @@ export default function UsuarioForm() {
 				Nombre
 				<input
 					name="nombre"
+					autoComplete="off"
 					value={form.nombre}
 					onChange={cambiar}
 					required
@@ -63,6 +64,7 @@ export default function UsuarioForm() {
 				Correo
 				<input
 					name="correo"
+					autoComplete="off"
 					type="email"
 					value={form.correo}
 					onChange={cambiar}
@@ -75,6 +77,7 @@ export default function UsuarioForm() {
 					Contraseña
 					<input
 						name="password"
+						autoComplete="new-password"
 						type="password"
 						value={form.password}
 						onChange={cambiar}

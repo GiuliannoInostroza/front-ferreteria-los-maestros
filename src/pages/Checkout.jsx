@@ -212,6 +212,7 @@ function Checkout({ carrito, usuario, onVaciar }) {
               <Form.Label>Nombre</Form.Label>
               <Form.Control
                 name="nombre"
+                autoComplete="name"
                 value={datos.nombre}
                 onChange={cambiar}
                 isInvalid={Boolean(errores.nombre)}
@@ -226,6 +227,7 @@ function Checkout({ carrito, usuario, onVaciar }) {
               <Form.Control
                 type="email"
                 name="correo"
+                autoComplete="email"
                 value={datos.correo}
                 readOnly
                 isInvalid={Boolean(errores.correo)}
@@ -255,6 +257,7 @@ function Checkout({ carrito, usuario, onVaciar }) {
                   <Form.Label>Dirección</Form.Label>
                   <Form.Control
                     name="direccion"
+                    autoComplete="street-address"
                     value={datos.direccion}
                     onChange={cambiar}
                     isInvalid={Boolean(errores.direccion)}
@@ -262,6 +265,7 @@ function Checkout({ carrito, usuario, onVaciar }) {
                   <Form.Control.Feedback type="invalid">
                     {errores.direccion}
                   </Form.Control.Feedback>
+                  <Form.Text className="text-muted">Calle y número, máximo 150 caracteres.</Form.Text>
                 </Form.Group>
 
                 <Form.Group className="mb-3" controlId="comuna">
@@ -280,6 +284,7 @@ function Checkout({ carrito, usuario, onVaciar }) {
                   <Form.Control.Feedback type="invalid">
                     {errores.comuna}
                   </Form.Control.Feedback>
+                  <Form.Text className="text-muted">Por ahora despachamos solo en La Serena.</Form.Text>
                 </Form.Group>
 
                 <div className="mb-3">

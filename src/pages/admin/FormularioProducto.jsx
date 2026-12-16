@@ -174,6 +174,7 @@ function FormularioProducto({
             <Form.Control.Feedback type="invalid">
               {errores.stockCritico}
             </Form.Control.Feedback>
+            <Form.Text className="text-muted">Se mostrará una alerta cuando el stock llegue a este número.</Form.Text>
           </Form.Group>
         </Col>
       </Row>

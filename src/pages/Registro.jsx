@@ -59,6 +59,7 @@ function Registro() {
             <Form.Label>Nombre</Form.Label>
             <Form.Control
               name="nombre"
+              autoComplete="name"
               value={datos.nombre}
               onChange={cambiar}
               isInvalid={Boolean(errores.nombre)}
@@ -66,6 +67,7 @@ function Registro() {
             <Form.Control.Feedback type="invalid">
               {errores.nombre}
             </Form.Control.Feedback>
+            <Form.Text className="text-muted">Así aparecerá en tus pedidos.</Form.Text>
           </Form.Group>
 
           <Form.Group className="mb-3" controlId="correo">
@@ -73,6 +75,7 @@ function Registro() {
             <Form.Control
               type="email"
               name="correo"
+              autoComplete="email"
               value={datos.correo}
               onChange={cambiar}
               isInvalid={Boolean(errores.correo)}
@@ -80,6 +83,7 @@ function Registro() {
             <Form.Control.Feedback type="invalid">
               {errores.correo}
             </Form.Control.Feedback>
+            <Form.Text className="text-muted">Lo usarás para iniciar sesión.</Form.Text>
           </Form.Group>
 
           <Form.Group className="mb-3" controlId="contrasena">
@@ -87,6 +91,7 @@ function Registro() {
             <Form.Control
               type="password"
               name="contrasena"
+              autoComplete="new-password"
               value={datos.contrasena}
               onChange={cambiar}
               isInvalid={Boolean(errores.contrasena)}
@@ -94,6 +99,7 @@ function Registro() {
             <Form.Control.Feedback type="invalid">
               {errores.contrasena}
             </Form.Control.Feedback>
+            <Form.Text className="text-muted">Entre 4 y 10 caracteres.</Form.Text>
           </Form.Group>
 
           <Button type="submit">Crear cuenta</Button>

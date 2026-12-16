@@ -69,7 +69,7 @@ function App() {
     <div className="min-vh-100 d-flex flex-column">
       <Navegacion unidades={contarUnidades(carrito)} usuario={usuario} />
 
-      <div className="flex-grow-1">
+      <main className="flex-grow-1">
         <Routes>
           <Route
             path="/login"
@@ -157,7 +157,7 @@ function App() {
             <Route path="*" element={<NoEncontrada />} />
           </Route>
         </Routes>
-      </div>
+      </main>
 
       <PiePagina usuario={usuario} />
     </div>

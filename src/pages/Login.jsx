@@ -94,10 +94,12 @@ function Login({ usuario, onIngresar, onSalir }) {
             <Form.Control
               type="email"
               name="correo"
+              autoComplete="email"
               value={datos.correo}
               onChange={cambiar}
               required
             />
+            <Form.Text className="text-muted">Ingresa el correo con el que creaste tu cuenta.</Form.Text>
           </Form.Group>
 
           <Form.Group className="mb-3" controlId="password">
@@ -105,10 +107,12 @@ function Login({ usuario, onIngresar, onSalir }) {
             <Form.Control
               type="password"
               name="password"
+              autoComplete="current-password"
               value={datos.password}
               onChange={cambiar}
               required
             />
+            <Form.Text className="text-muted">Entre 4 y 10 caracteres.</Form.Text>
           </Form.Group>
 
           {error && (

@@ -89,6 +89,7 @@ function Contacto() {
               <Form.Label>Nombre</Form.Label>
               <Form.Control
                 name="nombre"
+                autoComplete="name"
                 value={datos.nombre}
                 onChange={cambiar}
                 isInvalid={Boolean(errores.nombre)}
@@ -103,6 +104,7 @@ function Contacto() {
               <Form.Control
                 type="email"
                 name="email"
+                autoComplete="email"
                 value={datos.email}
                 onChange={cambiar}
                 isInvalid={Boolean(errores.email)}
@@ -110,6 +112,7 @@ function Contacto() {
               <Form.Control.Feedback type="invalid">
                 {errores.email}
               </Form.Control.Feedback>
+              <Form.Text className="text-muted">Te responderemos a este correo.</Form.Text>
             </Form.Group>
 
             <Form.Group className="mb-3" controlId="contacto-asunto">
@@ -149,6 +152,7 @@ function Contacto() {
               <Form.Control.Feedback type="invalid">
                 {errores.mensaje}
               </Form.Control.Feedback>
+              <Form.Text className="text-muted">Entre 20 y 500 caracteres.</Form.Text>
             </Form.Group>
 
             <button

@@ -150,6 +150,7 @@ function AdminCuentas() {
                 <Form.Label>Correo del cliente</Form.Label>
                 <Form.Control
                   name="correoCliente"
+                  autoComplete="off"
                   value={datos.correoCliente}
                   onChange={cambiar}
                   isInvalid={Boolean(errores.correoCliente)}
